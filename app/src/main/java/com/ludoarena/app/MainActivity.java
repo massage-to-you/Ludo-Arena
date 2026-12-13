@@ -10,12 +10,19 @@ import android.webkit.WebViewClient;
 import android.content.Intent;
 import android.net.Uri;
 
+import androidx.webkit.WebViewAssetLoader;
+
 public class MainActivity extends Activity {
     private WebView webView;
+    private WebViewAssetLoader assetLoader;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        assetLoader = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
 
         webView = new WebView(this);
         setContentView(webView);
@@ -31,9 +38,16 @@ public class MainActivity extends Activity {
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override
+            public android.webkit.WebResourceResponse shouldInterceptRequest(
+                    WebView view, WebResourceRequest request) {
+                return assetLoader.shouldInterceptRequest(request.getUrl());
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
-                if ("file".equalsIgnoreCase(uri.getScheme())) {
+                String host = uri.getHost();
+                if ("appassets.androidplatform.net".equalsIgnoreCase(host)) {
                     return false;
                 }
                 if ("https".equalsIgnoreCase(uri.getScheme()) ||
@@ -43,14 +57,13 @@ public class MainActivity extends Activity {
                     } catch (Exception ignored) {
                         // Keep the app stable if no browser can handle the link.
                     }
-                    return true;
                 }
                 return true;
             }
         });
 
         if (savedInstanceState == null) {
-            webView.loadUrl("file:///android_asset/index.html");
+            webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
         } else {
             webView.restoreState(savedInstanceState);
         }
