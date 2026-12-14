@@ -114,7 +114,7 @@ const JOIN_TUTORIAL_URL='';
 const REFERRAL_CODE='';
 const referredUsers=[];
 function card(e){return '<article class="match-card"><div class="card-top"><div><h4>'+e.name+'</h4><span class="sub">'+e.no+'</span></div><span class="open-tag">OPEN</span></div><div class="details"><div class="detail"><small>DEVICE</small><b>📱 Mobile</b></div><div class="detail"><small>TYPE</small><b>1 vs 1</b></div><div class="detail"><small>ENTRY FEE</small><b>'+e.fee+' pts</b></div><div class="detail time-detail"><small>TIME</small><b>'+e.time+'</b></div></div><div class="progress-row"><div class="progress"><i></i></div><span class="count">0 / 2</span></div><div class="match-actions"><button class="room-button" type="button" data-action="room" data-match="'+e.no+'">Room ID</button><button class="join" type="button" data-action="join" data-match="'+e.no+'">Join</button></div><div class="notice match-notice"><strong data-en="Notice:" data-bn="নোটিশ:">Notice:</strong> <span data-en="The Match will begin on time once two players have joined." data-bn="দুইজন খেলোয়াড় যুক্ত হলে নির্ধারিত সময়ে ম্যাচ শুরু হবে।">The Match will begin on time once two players have joined.</span></div></article>'}
-document.getElementById('homeMatches').innerHTML=events.slice(0,2).map(card).join('');document.getElementById('eventList').innerHTML=events.map(card).join('');
+document.getElementById('eventList').innerHTML=events.map(card).join('');
 document.getElementById('referralCode').textContent=REFERRAL_CODE||'NOT ASSIGNED';
 document.getElementById('refTotal').textContent=referredUsers.length;
 document.getElementById('refEarned').textContent='0 pts';
